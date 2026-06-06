@@ -28,7 +28,7 @@ Query → Route → Retrieve → Grade → Rewrite (if needed) → Generate → 
 # 🏗️ Architecture
 
 <p align="center">
-  <img src="assets/architecture.png" width="850"/>
+  <img src="adaptive_rag_graph.png" width="850"/>
 </p>
 
 ---
