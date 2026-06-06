@@ -89,10 +89,3 @@ TAVILY_API_KEY=your_key
 - Goes beyond basic prompt engineering
 
 ---
-
-# 📌 Future Improvements
-
-- Long-term memory system
-- Multi-agent debate system
-- FastAPI deployment
-- UI integration (Streamlit / React)
