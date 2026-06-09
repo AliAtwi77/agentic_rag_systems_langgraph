@@ -15,12 +15,10 @@ rag-systems/
 │
 ├── Agentic_RAG/                # Tool-calling agent with dual knowledge bases
 │   ├── 1_agentic_rag.py
-│   ├── .env
 │   └── README.md
 │
 ├── Corrective_RAG/             # Per-document grading + proportional web search fallback
 │   ├── 1_corrective_rag.py
-│   ├── .env
 │   └── README.md
 │
 ├── requirements.txt
