@@ -204,7 +204,7 @@ OPENAI_API_KEY=your-openai-key
 ### Run the Agent
 
 ```bash
-python main.py
+python 1_agentic_rag.py
 ```
 
 The agent starts an interactive REPL:
@@ -228,27 +228,8 @@ Result: ...
 
 ```
 agentic-rag/
-├── main.py                  # Full pipeline: indexing, nodes, graph assembly, REPL
-├── .env                     # API keys (not committed)
+├── 1_agentic_rag.py                  # Full pipeline: indexing, nodes, graph assembly, REPL
 ├── requirements.txt
-└── README.md
-```
-
-For a modular layout as the project scales:
-
-```
-agentic-rag/
-├── vectorstores/
-│   ├── langchain_index.py   # LangChain doc loading + FAISS indexing
-│   └── langgraph_index.py   # LangGraph doc loading + FAISS indexing
-├── tools/
-│   └── retrieval_tools.py   # @tool definitions
-├── graph/
-│   ├── nodes.py             # agent_node, rewriter_node, answer_generator_node
-│   ├── edges.py             # grade_context conditional edge
-│   └── builder.py           # Graph assembly and compilation
-├── main.py                  # Entry point + interactive loop
-├── .env
 └── README.md
 ```
 

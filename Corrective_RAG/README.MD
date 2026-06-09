@@ -199,7 +199,7 @@ TAVILY_API_KEY=your-tavily-key
 ### Run the Agent
 
 ```bash
-python main.py
+python 1_corrective_rag.py
 ```
 
 The agent starts an interactive REPL:
@@ -230,29 +230,11 @@ Result: ...
 
 ```
 corrective-rag/
-├── main.py              # Full pipeline: indexing, nodes, graph assembly, REPL
-├── .env                 # API keys (not committed)
+├── 1_corrective_rag.py              # Full pipeline: indexing, nodes, graph assembly, REPL
 ├── requirements.txt
 └── README.md
 ```
 
-For a modular layout as the project scales:
-
-```
-corrective-rag/
-├── vectorstore/
-│   └── indexer.py       # Document loading, splitting, FAISS indexing
-├── graph/
-│   ├── state.py         # State TypedDict definition
-│   ├── nodes.py         # All node functions
-│   ├── edges.py         # should_generate conditional edge
-│   └── builder.py       # Graph assembly and compilation
-├── schemas/
-│   └── grading.py       # Pydantic Grade model
-├── main.py              # Entry point + interactive loop
-├── .env
-└── README.md
-```
 
 ---
 

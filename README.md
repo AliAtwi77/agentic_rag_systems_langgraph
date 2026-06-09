@@ -10,22 +10,21 @@ A comprehensive repository of three production-grade **Retrieval-Augmented Gener
 rag-systems/
 │
 ├── Adaptive_RAG/               # Query routing + hallucination detection + self-correction
-│   ├── main.py
-│   ├── .env
+│   ├── adaptive_rag.py
 │   └── README.md
 │
 ├── Agentic_RAG/                # Tool-calling agent with dual knowledge bases
-│   ├── main.py
+│   ├── 1_agentic_rag.py
 │   ├── .env
 │   └── README.md
 │
 ├── Corrective_RAG/             # Per-document grading + proportional web search fallback
-│   ├── main.py
+│   ├── 1_corrective_rag.py
 │   ├── .env
 │   └── README.md
 │
 ├── requirements.txt
-└── README.md                   ← You are here
+└── README.md                   
 ```
 
 ---
@@ -102,9 +101,6 @@ START → Router → Vector Store Retriever → Context Grader → [Rewrite | Ge
 - **Dual post-generation evaluation**: hallucination check + answer relevance check run in sequence.
 - **Three-way exit** from the answer grader: `useful` (done), `not_useful` (rewrite), `not_supported` (regenerate).
 
-### Knowledge Base
-Three research posts from [Lilian Weng](https://lilianweng.github.io/): LLM Agents, Prompt Engineering, Adversarial Attacks on LLMs.
-
 ---
 
 ## 2. Agentic RAG
@@ -131,9 +127,6 @@ START → Agent → [END (direct answer) | ToolNode]
 - **`MessagesState`** integrates natively with LangGraph's `ToolNode` and `tools_condition` for clean tool call / result threading.
 - **Dedicated generator node** enforces strict RAG grounding, separating final generation from the agent's reasoning loop.
 
-### Knowledge Base
-17 LangChain documentation pages + 14 LangGraph documentation pages, indexed into two independent FAISS vector stores.
-
 ---
 
 ## 3. Corrective RAG
@@ -155,9 +148,6 @@ START → Retriever → Per-Doc Grader → [Generate (all relevant) | Rewrite �
 - **Proportional web search**: `max_results` is set equal to the number of discarded documents, keeping context size consistent.
 - **Web-optimized query rewriting**: a dedicated rewrite step reformulates the question for search engine retrieval before hitting Tavily.
 - **Merged context**: relevant vector store documents and web results are combined before generation, making full use of both sources.
-
-### Knowledge Base
-Three research posts from [Lilian Weng](https://lilianweng.github.io/): LLM Agents, Prompt Engineering, Adversarial Attacks on LLMs.
 
 ---
 
@@ -209,13 +199,13 @@ TAVILY_API_KEY=your-tavily-key            # Required for Adaptive RAG and Correc
 
 ```bash
 # Adaptive RAG
-cd Adaptive_RAG && python main.py
+cd Adaptive_RAG && python adaptive_rag.py
 
 # Agentic RAG
-cd Agentic_RAG && python main.py
+cd Agentic_RAG && python 1_agentic_rag.py
 
 # Corrective RAG
-cd Corrective_RAG && python main.py
+cd Corrective_RAG && python 1_corrective_rag.py
 ```
 
 Each pipeline launches an interactive REPL. Type `quit` or `exit` to stop.

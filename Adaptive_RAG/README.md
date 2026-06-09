@@ -213,21 +213,6 @@ print(result["generated_answer"])
 
 ---
 
-## Project Structure
-
-```
-adaptive-rag/
-├── graph/
-│   ├── state.py            # State TypedDict definition
-│   ├── nodes.py            # All node functions
-│   ├── edges.py            # All conditional edge functions
-│   └── schemas.py          # Pydantic structured output schemas
-├── vectorstore/
-│   └── indexer.py          # Document loading, splitting, FAISS indexing
-├── main.py                 # Graph assembly and compilation
-├── requirements.txt
-└── README.md
-```
 
 ---
 
